@@ -1,0 +1,37 @@
+---
+const { blok } = Astro.props;
+import Logo from "~/images/logo.svg";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class='footer'>
+  <div class='container'>
+    <div class='items-center content'>
+      <a href='index.html'
+        ><img
+          class='logo'
+          src={Logo.src}
+          alt='Logo'
+          width='80'
+          height='80'
+        /></a
+      >
+      <nav class='footer-links' aria-label='Footer navigation'>
+        <a href='/company'>About</a>
+        <a href='/contact'>Contact</a>
+        <a href='/careers/'>Careers</a>
+      </nav>
+    </div>
+    <div class='credits'>
+      <div class='divider'></div>
+      <div class='copyright'>
+        <p class='copyright-text'>
+          © {currentYear} Company Name. All rights reserved.
+        </p>
+        <a href='/privacy' class='copyright-link'>Privacy Policy</a>
+        <a href='/terms' class='copyright-link'>Terms and Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

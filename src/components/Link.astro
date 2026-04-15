@@ -1,0 +1,108 @@
+---
+import path from "path";
+
+export interface Props {
+  href: string;
+  title?: string;
+  externalInNewTab?: boolean;
+  class?: string;
+  "class:list"?: any;
+  prefetch?: boolean; // allow manual toggle, defaults to true for internal
+  [key: string]: any; // allow extra attrs
+}
+
+const props = Astro.props as Props;
+
+/* ———————————————————————————————————————————— Defaults —————— */
+if (typeof props.href !== "string") props.href = "#";
+if (typeof props.title !== "string") props.title = null;
+if (typeof props.externalInNewTab !== "boolean") props.externalInNewTab = true;
+
+/* Normalize href */
+const hrefStr = String(props.href || "").trim();
+
+/* Link type(s) */
+const isMail = hrefStr.toLowerCase().startsWith("mailto:");
+const isTel = hrefStr.toLowerCase().startsWith("tel:");
+const isHash = hrefStr.startsWith("#");
+const isExternal = /^https?:\/\//i.test(hrefStr); // matches http:// or https://
+const isInternal = !isExternal && !isHash && !isMail && !isTel;
+
+/* Contact link data */
+let contact: string | null = null;
+if (isMail) {
+  contact = props.href.replace("mailto:", "");
+} else if (isTel) {
+  contact = props.href.replace("tel:", "");
+}
+
+/* Pre-process `href` */
+let parsedUrl = props.href;
+if (isInternal) {
+  const basePrefix = import.meta.env.BASE_URL;
+  parsedUrl = path.isAbsolute(props.href)
+    ? `${path.join(basePrefix ?? "/", props.href)}`
+    : props.href;
+}
+
+/* Hide contact href and encode it */
+let dataContact: string | null = null;
+if (contact) {
+  dataContact = btoa(props.href);
+  // Ensure mailto and tel links retain their original href
+  parsedUrl = props.href;
+}
+
+/* Prefetch logic */
+const shouldPrefetch = props.prefetch ?? isInternal;
+
+/* Collect extra HTML attributes */
+const { href, title, externalInNewTab, prefetch, ...rest } = props;
+---
+
+<a
+  href={parsedUrl}
+  title={props.title === "" ? undefined : props.title}
+  class:list={[
+    "link",
+    {
+      "is-external": isExternal,
+      "is-internal": isInternal,
+      "is-hash": isHash,
+      "is-mail": isMail,
+      "is-tel": isTel,
+    },
+    props.class,
+    props["class:list"],
+  ]}
+  data-contact={dataContact}
+  target={isExternal && props.externalInNewTab ? "_blank" : null}
+  rel={isExternal
+    ? "noopener nofollow"
+    : isInternal && shouldPrefetch
+      ? "prefetch"
+      : null}
+  {...rest}
+>
+  <slot />
+</a>
+
+<script is:inline>
+  // Ensure only bound once across transitions
+  if (!window.__astroLinkHandlerBound) {
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest(".link.is-mail, .link.is-tel");
+      if (!link) return;
+
+      e.preventDefault();
+
+      const contactHrefRaw = link.getAttribute("data-contact");
+      if (contactHrefRaw) {
+        const contactHref = atob(contactHrefRaw);
+        window.location.href = contactHref;
+      }
+    });
+
+    window.__astroLinkHandlerBound = true;
+  }
+</script>

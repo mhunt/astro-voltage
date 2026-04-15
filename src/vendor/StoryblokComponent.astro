@@ -1,0 +1,52 @@
+---
+/*
+ * Drop-in replacement for @storyblok/astro/StoryblokComponent.astro. This useful for pages that have data above the call to the <StoryblokComponent /> so no <main> tag is added by default.
+ *
+ * Adds a prop to control the <main> wrapper:
+ * - variant="page"  (default) → keep <main> (good when this is the primary content)
+ * - variant="block"           → strip Storyblok’s internal <main> for nested/section usage
+ *
+ * Usage:
+ * <StoryblokComponent blok={data} />                   // keeps <main>
+ * <StoryblokComponent blok={data} variant="block" />   // removes <main>
+ */
+import Original from "@storyblok/astro/StoryblokComponent.astro";
+
+interface Props {
+  blok: any;
+  variant?: "page" | "block";
+}
+const { blok, variant = "page" } = Astro.props as Props;
+---
+
+{variant === "page" && (
+  <Original {blok} />
+)}
+
+{variant === "block" && (
+  <div data-sb-strip-main>
+    <Original {blok} />
+  </div>
+  <script is:inline>
+    // Unwrap the inner <main> that Original renders when variant="block"
+    function stripInnerMain(root) {
+      const wrap = root?.querySelector?.("[data-sb-strip-main]");
+      if (!wrap) return;
+      const innerMain = wrap.querySelector(":scope > main");
+      if (!innerMain) return;
+
+      // Replace wrapper with the innerMain's children (unwrap)
+      const frag = document.createDocumentFragment();
+      while (innerMain.firstChild) frag.appendChild(innerMain.firstChild);
+      wrap.replaceWith(frag);
+    }
+
+    // First load
+    stripInnerMain(document);
+
+    // Astro page transitions
+    document.addEventListener("astro:page-load", () =>
+      stripInnerMain(document)
+    );
+  </script>
+)}

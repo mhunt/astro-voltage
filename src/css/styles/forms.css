@@ -1,0 +1,467 @@
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  flex: 0 0 auto;
+  z-index: 1;
+}
+
+/* Required field asterisk indicator */
+.form-field:has(.input[required])::after,
+.form-field:has(.input[required])::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: calc(50% - 10px);
+  bottom: 17px;
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e3342f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v12'/%3E%3Cpath d='M17.196 9 6.804 15'/%3E%3Cpath d='m6.804 9 10.392 6'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.2s ease;
+}
+
+/* Position asterisk for textarea (top right) - with visually-hidden label */
+.form-field:has(.visually-hidden):has(.text-area[required])::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  bottom: auto;
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e3342f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v12'/%3E%3Cpath d='M17.196 9 6.804 15'/%3E%3Cpath d='m6.804 9 10.392 6'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.2s ease;
+}
+
+/* Position asterisk for textarea (top right) - with visible label */
+.form-field:has(label:not(.visually-hidden)):has(.text-area[required])::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 48px;
+  bottom: auto;
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e3342f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v12'/%3E%3Cpath d='M17.196 9 6.804 15'/%3E%3Cpath d='m6.804 9 10.392 6'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.2s ease;
+}
+
+/* Hide asterisk when field is focused */
+.form-field:has(.input[required]:focus)::after,
+.form-field:has(.text-area[required]:focus)::after {
+  opacity: 0;
+}
+
+/* Show green checkmark when field has content */
+.form-field:has(.input[required]:not(:placeholder-shown))::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+/* For email fields, only show green checkmark when valid */
+.form-field:has(.input[type="email"][required]:not(:placeholder-shown))::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23e3342f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v12'/%3E%3Cpath d='M17.196 9 6.804 15'/%3E%3Cpath d='m6.804 9 10.392 6'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+.form-field.is-valid-email:has(
+	.input[type="email"][required]:not(:placeholder-shown)
+  )::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+/* Show green checkmark for textarea with visually-hidden label */
+.form-field:has(.visually-hidden):has(
+	.text-area[required]:not(:placeholder-shown)
+  )::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+/* Show green checkmark for textarea with visible label */
+.form-field:has(label:not(.visually-hidden)):has(
+	.text-area[required]:not(:placeholder-shown)
+  )::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+/* Hide checkmark when focused (even with content) */
+.form-field:has(.input[required]:focus:not(:placeholder-shown))::after,
+.form-field:has(.text-area[required]:focus:not(:placeholder-shown))::after {
+  opacity: 0;
+}
+.form-field:has(.text-area[required]:focus:not(:placeholder-shown))::after {
+  opacity: 0;
+}
+
+/* Adjust position for date field with right icon */
+.form-field:has(.input-with-icon .input[required])::after,
+.form-field:has(.input-with-icon .input[required])::after {
+  right: 52px;
+}
+
+/* Add right padding to required inputs to make room for asterisk */
+.input[required],
+.text-area[required] {
+  padding-right: 36px;
+}
+
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 616px;
+  align-items: flex-start;
+  gap: 24px;
+  position: relative;
+}
+
+.form-estimate {
+  max-width: 800px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.form-row .form-field {
+  flex: 1;
+}
+
+@media (max-width: 576px) {
+  .form-row {
+	flex-direction: column;
+	gap: 24px;
+  }
+}
+
+.input {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  height: 50px;
+  font-family: var(--body-font-family);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-black);
+  font-size: var(--text-base);
+  letter-spacing: var(--letter-spacing-normal);
+  line-height: var(--line-height-normal);
+  background: transparent;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--color-black);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.input[type="date"] {
+  min-width: 0;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  text-align: left;
+  -webkit-text-align: left;
+}
+
+/* Fix iOS Safari date input centering */
+.input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+  padding: 0;
+}
+
+.input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.input-with-icon {
+  position: relative;
+  width: 100%;
+}
+
+.input-with-icon .input {
+  padding-right: 48px;
+}
+
+.input-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-with-icon-left {
+  position: relative;
+  width: 100%;
+}
+
+.input-with-icon-left .input {
+  padding-left: 44px;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.input-icon-left.mail-icon {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLW1haWwtaWNvbiBsdWNpZGUtbWFpbCI+PHBhdGggZD0ibTIyIDctOC45OTEgNS43MjdhMiAyIDAgMCAxLTIuMDA5IDBMMiA3Ii8+PHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjwvc3ZnPg==");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.input-icon-left.phone-icon {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXBob25lLWljb24gbHVjaWRlLXBob25lIj48cGF0aCBkPSJNMTMuODMyIDE2LjU2OGExIDEgMCAwIDAgMS4yMTMtLjMwM2wuMzU1LS40NjVBMiAyIDAgMCAxIDE3IDE1aDNhMiAyIDAgMCAxIDIgMnYzYTIgMiAwIDAgMS0yIDJBMTggMTggMCAwIDEgMiA0YTIgMiAwIDAgMSAyLTJoM2EyIDIgMCAwIDEgMiAydjNhMiAyIDAgMCAxLS44IDEuNmwtLjQ2OC4zNTFhMSAxIDAgMCAwLS4yOTIgMS4yMzMgMTQgMTQgMCAwIDAgNi4zOTIgNi4zODQiLz48L3N2Zz4=");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.input-icon-left.building-icon {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWJ1aWxkaW5nLWljb24gbHVjaWRlLWJ1aWxkaW5nIj48cGF0aCBkPSJNMTIgMTBoLjAxIi8+PHBhdGggZD0iTTEyIDE0aC4wMSIvPjxwYXRoIGQ9Ik0xMiA2aC4wMSIvPjxwYXRoIGQ9Ik0xNiAxMGguMDEiLz48cGF0aCBkPSJNMTYgMTRoLjAxIi8+PHBhdGggZD0iTTE2IDZoLjAxIi8+PHBhdGggZD0iTTggMTBoLjAxIi8+PHBhdGggZD0iTTggMTRoLjAxIi8+PHBhdGggZD0iTTggNmguMDEiLz48cGF0aCBkPSJNOSAyMnYtM2ExIDEgMCAwIDEgMS0xaDRhMSAxIDAgMCAxIDEgMXYzIi8+PHJlY3QgeD0iNCIgeT0iMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIwIiByeD0iMiIvPjwvc3ZnPg==");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.input-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.input-icon svg path,
+.input-icon svg rect,
+.input-icon svg line,
+.input-icon svg g path {
+  stroke: var(--color-black) !important;
+}
+
+.input-icon .calendar-fallback {
+  color: var(--color-black);
+}
+
+.input-icon svg.calendar-fallback:not(:only-child) {
+  display: none;
+}
+
+.input::placeholder {
+  color: var(--color-black);
+  opacity: 0.6;
+}
+
+label,
+.form-label {
+  position: relative;
+  align-self: stretch;
+  font-family: var(--body-font-family);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+  font-size: var(--text-base);
+  letter-spacing: var(--letter-spacing-normal);
+  line-height: var(--line-height-normal);
+}
+
+.text-area {
+  height: 182px;
+  padding: 12px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--color-black);
+  background: transparent;
+  font-family: var(--body-font-family);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-black);
+  font-size: var(--text-base);
+  letter-spacing: var(--letter-spacing-normal);
+  line-height: var(--line-height-normal);
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.text-area::placeholder {
+  color: var(--color-black);
+  opacity: 0.6;
+}
+
+.line-3 {
+  position: absolute;
+  right: 3px;
+  bottom: 6px;
+  width: 3px;
+  height: 3px;
+  object-fit: cover;
+}
+
+.line-4 {
+  position: absolute;
+  right: 2px;
+  bottom: 10px;
+  width: 7px;
+  height: 7px;
+  object-fit: cover;
+}
+
+.checkbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0px 0px 16px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.checkbox p {
+  width: 100%;
+  margin: 8px 0 0 0;
+  font-family: var(--body-font-family);
+  color: var(--color-black);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--text-xsmall);
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+/* Custom animated checkbox */
+.checkbox-wrapper {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.checkbox-input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+  margin: 0;
+}
+
+.checkbox-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+}
+
+.checkbox-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.checkbox-icon svg path,
+.checkbox-icon svg polyline {
+  stroke: var(--color-black) !important;
+}
+
+/* Focus state for accessible checkbox */
+.checkbox-input:focus + .checkbox-icon {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.checkbox-input:focus:not(:focus-visible) + .checkbox-icon {
+  outline: none;
+}
+
+.checkbox-input:focus-visible + .checkbox-icon {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+
+  font-family: var(--body-font-family);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+  font-size: var(--text-small);
+  letter-spacing: var(--letter-spacing-normal);
+  line-height: var(--line-height-normal);
+  white-space: nowrap;
+}
+
+.button-submit {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  position: relative;
+  flex: 0 0 auto;
+  margin-bottom: -2px;
+  margin-left: -2px;
+  background-color: var(--color-primary);
+  border-radius: 4px;
+  border: 1px solid;
+  border-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.button-submit:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+

@@ -1,0 +1,99 @@
+---
+const { blok } = Astro.props;
+const {
+  richtext,
+  heading,
+  logo,
+  image: image,
+  image_position,
+  image_aspect_ratio,
+  theme = "bg-white",
+  corner_background_color,
+  link,
+  link_label,
+} = blok;
+
+const hasLogo = logo.filename ? true : false;
+
+let setImagePosition;
+let setRoundedCorner;
+
+if (image_position === "left") {
+  setImagePosition = "order-0";
+  setRoundedCorner = "rounded-br-[200px]";
+} else {
+  setImagePosition = "order-1";
+  setRoundedCorner = "rounded-bl-[200px]";
+}
+
+let setImageAspectRatio = false;
+
+if (image_aspect_ratio === "1:1") {
+  setImageAspectRatio = "aspect-square";
+} else {
+  setImageAspectRatio = "aspect-[4/3]";
+}
+
+// Default to the bg black theme
+let themeButton = "btn-inverted";
+let themeTextColor = "text-white";
+---
+
+<section
+  class={`${corner_background_color} relative`}
+  {...storyblokEditable(blok)}
+>
+  <div
+    class={`${setRoundedCorner} ${theme} absolute top-0 left-0 w-full h-full  z-10`}
+  >
+  </div>
+
+  <div
+    class='relative z-20 grid items-center gap-x-16 gap-y-8 lg:grid-cols-2 inner-container justify-items-end'
+  >
+    <div class={setImagePosition}>
+      {
+        featured_image?.filename && (
+          <Image
+            class={`${setImageAspectRatio}`}
+            src={featured_image.filename}
+            alt={featured_image.alt}
+            width={800}
+            height={600}
+          />
+        )
+      }
+    </div>
+
+    <div>
+      <div class='grid gap-8'>
+        <!-- Prefer the logo over the header -->
+        {hasLogo && <Image src={logo.filename} alt={logo.alt} width={200} height={80} />}
+        {
+          heading && !hasLogo && (
+            <h2 class={`${themeTextColor} text-2xl font-bold uppercase`}>
+              {heading}
+            </h2>
+          )
+        }
+
+        {
+          richtext && (
+            <div
+              class={`${themeTextColor} rich-text`}
+              set:html={renderRichText(richtext)}
+            />
+          )
+        }
+
+        {
+          link_label && link?.cached_url && (
+            <Link href={link.cached_url} class={`btn ${themeButton}`}>
+              {link_label}
+            </Link>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0px;
+  height: 100%;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 150px;
+}
+
+@media (min-width: 1140px) {
+  html {
+    scroll-padding-top: 200px;
+  }
+}
+
+a {
+  text-decoration: none;
+}

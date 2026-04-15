@@ -1,0 +1,118 @@
+---
+import Logo from "~/images/logo.svg";
+---
+
+<header class='header'>
+  <nav class='navbar' aria-label='Main navigation'>
+    <div class='navbar-container'>
+      <a href='/' class='header-logo-link'>
+        <img src={Logo.src} class='header-logo' alt='Logo' />
+      </a>
+      <div class='main-navigation'>
+        <ul class='nav-links' role='list'>
+          <li class='nav-link'><a href='/company'>Company</a></li>
+        </ul>
+        <div class='actions'>
+          <a href='/contact' class='btn btn-solid'>Contact</a>
+        </div>
+      </div>
+      <button
+        class='mobile-menu-toggle'
+        type='button'
+        aria-label='Toggle mobile menu'
+        aria-expanded='false'
+      >
+        <span class='menu-icon' aria-hidden='true'>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+  <div class='mobile-menu-overlay' aria-hidden='true'>
+    <nav class='mobile-menu' aria-label='Mobile navigation'>
+      <ul class='mobile-nav-links'>
+        <li><a href='#projects' class='mobile-link'>Projects</a></li>
+        <li><a href='#company' class='mobile-link'>Company</a></li>
+      </ul>
+      <div class='mobile-actions'>
+        <a href='estimate.html' class='btn btn-outline'>Project Estimate</a>
+        <a href='#contact' class='btn btn-solid'>Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function initMobileMenu() {
+    const menuToggle = document.querySelector(".mobile-menu-toggle");
+    const menuOverlay = document.querySelector(".mobile-menu-overlay");
+    const navbar = document.querySelector(".navbar");
+    const mobileLinks = document.querySelectorAll(".mobile-link");
+    const mobileButtons = document.querySelectorAll(".mobile-actions button");
+
+    if (!menuToggle || !menuOverlay || !navbar) return;
+
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+      isMenuOpen = !isMenuOpen;
+
+      if (isMenuOpen) {
+        menuOverlay.classList.add("active");
+        navbar.classList.add("menu-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuOverlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      } else {
+        menuOverlay.classList.remove("active");
+        navbar.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuOverlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+    }
+
+    // Toggle menu on button click
+    menuToggle.addEventListener("click", toggleMenu);
+
+    // Close menu when clicking a link
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", function () {
+        if (isMenuOpen) {
+          toggleMenu();
+        }
+      });
+    });
+
+    // Close menu when clicking action buttons
+    mobileButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        if (isMenuOpen) {
+          toggleMenu();
+        }
+      });
+    });
+
+    // Close menu on escape key
+    function handleEscape(e) {
+      if (e.key === "Escape" && isMenuOpen) {
+        toggleMenu();
+      }
+    }
+    document.addEventListener("keydown", handleEscape);
+
+    // Cleanup function for view transitions
+    return function cleanup() {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "";
+    };
+  }
+
+  // Initialize on page load
+  document.addEventListener("DOMContentLoaded", initMobileMenu);
+
+  // Re-initialize after view transitions
+  document.addEventListener("astro:after-swap", initMobileMenu);
+</script>

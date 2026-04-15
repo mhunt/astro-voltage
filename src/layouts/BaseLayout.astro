@@ -1,0 +1,116 @@
+---
+import { GoogleFontsOptimizer } from "astro-google-fonts-optimizer";
+import Header from "~/components/Header.astro";
+import Footer from "~/components/Footer.astro";
+import "~/css/main.css";
+import { getStoryblokVersion } from "~/lib/helpers";
+
+const GA_MEASUREMENT_ID = import.meta.env.GA_MEASUREMENT_ID;
+
+const {
+  seoData: { title, description, image, no_index, canonical_url },
+} = Astro.props;
+
+const domainName = import.meta.env.DOMAIN_NAME || Astro.url.origin;
+const canonicalUrl = canonical_url || new URL(Astro.url.pathname, domainName).href;
+
+const sbApi = useStoryblokApi();
+
+let headerStory = null;
+let locationsStory = null;
+
+try {
+  const { data } = await sbApi.get("cdn/stories", {
+    by_slugs: "configuration/primary-navigation,configuration/locations",
+    resolve_links: "url",
+    version: getStoryblokVersion(),
+  });
+
+  headerStory = data.stories.find(
+    (s) => s.full_slug === "configuration/primary-navigation"
+  );
+  locationsStory = data.stories.find(
+    (s) => s.full_slug === "configuration/locations"
+  );
+} catch (e) {
+  headerStory = null;
+  locationsStory = null;
+}
+
+
+---
+
+<html lang='en'>
+  <head>
+    <slot name='structured-data' />
+    <meta charset='UTF-8' />
+    <title>{title}</title>
+    <meta name='description' content={description} />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:type' content='website' />
+    <meta property='og:url' content={Astro.url.href} />
+    <meta property='og:image' content={image} />
+    <meta property='og:site_name' content='Company Name' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <link rel='canonical' href={canonicalUrl} />
+    {no_index && <meta name='robots' content='noindex, nofollow, noarchive' />}
+    <link rel='icon' type='image/x-icon' href='/favicon.ico' />
+    
+    <!-- Preconnect to external domains -->
+    <link rel='dns-prefetch' href='https://a.storyblok.com' />
+    <link rel='preconnect' href='https://a.storyblok.com' crossorigin />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link rel='preconnect' href='https://use.typekit.net' crossorigin />
+    <link rel='preconnect' href='https://p.typekit.net' crossorigin />
+    
+    <!-- Defer non-critical CSS -->
+    <link rel='stylesheet' href='/non-critical.css' media='print' onload="this.media='all'" />
+
+    <script>
+      (function(d) {
+        var config = {
+          kitId: 'rda1rzo',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    </script>
+    <style>
+      .wf-loading * {
+        font-display: swap;
+      }
+    </style>
+
+    <GoogleFontsOptimizer
+      url='https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap'
+    />
+
+    <!-- Google Analytics (production only) -->
+    {import.meta.env.PROD && GA_MEASUREMENT_ID && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
+        <script define:vars={{ GA_MEASUREMENT_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', GA_MEASUREMENT_ID);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <Header blok={headerStory?.content} />
+    <slot />
+    <Footer blok={locationsStory?.content} />
+
+    <CookieConsent />
+
+    <!-- Used to bind the <Link> components click event globally -->
+    <script>
+      import "../lib/linkHandler.js";
+    </script>
+
+  </body>
+</html>

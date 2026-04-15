@@ -1,0 +1,8 @@
+---
+const { blok } = Astro.props;
+const { leadin, heading, richtext, background_color, padding_top_toggle } = blok;
+---
+
+<div {...storyblokEditable(blok)}>Heading</div>
+
+<style scoped></style>

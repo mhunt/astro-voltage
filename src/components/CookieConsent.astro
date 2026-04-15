@@ -1,0 +1,47 @@
+<div id='cookie-banner' class='cookie-banner'>
+  <div
+    class='container flex flex-col items-center justify-between gap-6 md:flex-row'
+  >
+    <span class='font-normal text-center md:text-left'>
+      This website uses cookies to ensure you get the best experience on our
+      website. If you continue to use this site, you consent to our use of
+      cookies.
+    </span>
+    <div class='flex justify-end gap-6 basis-1/3'>
+      <a href='/privacy-policy' class='button'>Privacy Policy</a>
+      <button id='cookie-ok-btn' class='button'>OK</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cookie-banner {
+    @apply fixed bottom-0 left-0 right-0 z-10 bg-[#DFDCD5] text-sm p-4 gap-4;
+  }
+</style>
+
+<script is:inline>
+  function initCookieBanner() {
+    const banner = document.getElementById("cookie-banner");
+    const okBtn = document.getElementById("cookie-ok-btn");
+
+    if (!banner || !okBtn) return;
+
+    if (!localStorage.getItem("cookieConsentAccepted")) {
+      banner.style.display = "flex";
+    } else {
+      banner.style.display = "none";
+    }
+
+    okBtn.addEventListener("click", () => {
+      localStorage.setItem("cookieConsentAccepted", "true");
+      banner.style.display = "none";
+    });
+  }
+
+  initCookieBanner();
+
+  document.addEventListener("astro:after-swap", () => {
+    initCookieBanner();
+  });
+</script>

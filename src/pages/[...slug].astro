@@ -1,0 +1,84 @@
+---
+import {
+  getStoryblokVersion,
+  getSeoData,
+  RELATIONSHIP_FIELDS,
+} from "~/lib/helpers";
+import { resolveStoryRelations } from "~/lib/resolveStoryRelations";
+import NotFoundPage from "~/pages/404.astro";
+
+export const prerender = false;
+
+const storyblokApi = useStoryblokApi();
+const version = getStoryblokVersion();
+const isPreviewMode =
+  Astro.url.searchParams.has("_storyblok") ||
+  Astro.url.hostname === "localhost";
+
+const { slug } = Astro.params;
+const slugPath = Array.isArray(slug) ? slug.join("/") : slug || "home";
+
+let linksResp = null;
+let liveStory = null;
+let storyResp = null;
+
+try {
+  [linksResp, liveStory, storyResp] = await Promise.all([
+    storyblokApi.get("cdn/links", { version }).catch(() => null),
+    getLiveStory(Astro).catch(() => null),
+    storyblokApi
+      .get(`cdn/stories/${slugPath}`, {
+        version,
+        resolve_relations: RELATIONSHIP_FIELDS.join(","),
+      })
+      .catch(() => null),
+  ]);
+} catch {
+  // swallow any unexpected errors so the page doesn't crash
+}
+
+const links = Object.values(linksResp?.data?.links || {});
+
+// Enhanced story selection with relation resolution
+let story = null;
+
+if (liveStory) {
+  console.log("📡 Using live story");
+
+  // Resolve relations in live story if in preview mode
+  if (isPreviewMode) {
+    story = await resolveStoryRelations(liveStory, storyblokApi);
+  } else {
+    story = liveStory;
+  }
+} else if (storyResp?.data?.story) {
+  console.log("🌐 Using API story with relations");
+  story = storyResp.data.story;
+}
+
+const data = story?.content ?? null;
+const pageName = story?.name ?? null;
+const seoData = getSeoData(data, pageName);
+
+// Handle 404 case
+if (!data) {
+  // Set 404 status code
+  Astro.response.status = 404;
+  Astro.response.statusText = "Not Found";
+}
+---
+
+{
+  data ? (
+    <BaseLayout seoData={seoData}>
+      <StructuredData
+        slot='structured-data'
+        description={seoData.description}
+        title={seoData.title}
+      />
+      <StoryblokComponent blok={data} />
+    </BaseLayout>
+  ) : (
+    <NotFoundPage />
+  )
+}

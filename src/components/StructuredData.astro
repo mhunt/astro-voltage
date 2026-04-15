@@ -1,0 +1,66 @@
+---
+const { description, title } = Astro.props;
+import { type LocalBusiness, type WebSite } from "schema-dts";
+import { Schema } from "astro-seo-schema";
+import { getStoryblokVersion } from "~/lib/helpers";
+
+const sbApi = useStoryblokApi();
+
+let locationData;
+
+// Social media accounts
+const otherBusinessDomains = [
+  "https://www.linkedin.com/company/",
+  "https://www.youtube.com/",
+];
+
+try {
+  const { data } = await sbApi.get("cdn/stories/configuration/location", {
+    version: getStoryblokVersion(),
+  });
+
+  locationData = data.story.content;
+} catch (e) {
+  locationData = null;
+}
+
+const { address, suite, city, state, zip } = locationData || {};
+
+const website: WebSite = {
+  "@type": "WebSite",
+  name: title,
+  url: Astro.url.href,
+  description: description,
+  inLanguage: "en-US",
+};
+
+let business: LocalBusiness = {
+  "@type": "LocalBusiness",
+  name: "Company Name",
+  logo: `${Astro.url.origin}/logo.png`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${address}`,
+    addressLocality: city,
+    addressRegion: state,
+    postalCode: zip,
+    addressCountry: "United States",
+  },
+  url: Astro.url.href,
+  sameAs: [],
+};
+
+if (otherBusinessDomains && Object.keys(otherBusinessDomains).length > 0) {
+  business.sameAs = [
+    ...business.sameAs,
+    ...Object.values(otherBusinessDomains),
+  ];
+}
+---
+
+<Schema
+  item={{
+    "@context": "https://schema.org",
+    "@graph": [website, business],
+  }}
+/>

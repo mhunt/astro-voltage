@@ -1,0 +1,18 @@
+p,
+li {
+  font-family: var(--body-font-family);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-primary-dark);
+  font-size: var(--text-medium);
+  letter-spacing: var(--letter-spacing-normal);
+  line-height: var(--line-height-normal);
+}
+
+a:not(.btn) {
+  color: var(--color-primary);
+}
+
+a:not(.btn):hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}

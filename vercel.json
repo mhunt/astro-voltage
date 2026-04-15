@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-deployment-url",
+          "value": ".*-preview\\.(vercel\\.app|afteractivesites\\.com)"
+        }
+      ],
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self' app.storyblok.com; script-src 'self' https://www.googletagmanager.com app.storyblok.com vercel.live *.typekit.net https://www.youtube.com https://s.ytimg.com https://cdn.plyr.io 'unsafe-inline'; script-src-elem 'self' https://www.googletagmanager.com app.storyblok.com vercel.live https://www.youtube.com https://s.ytimg.com https://cdn.plyr.io 'unsafe-inline'; style-src 'self' app.storyblok.com *.typekit.net https://cdn.plyr.io 'unsafe-inline'; style-src-elem 'self' app.storyblok.com *.typekit.net https://cdn.plyr.io 'unsafe-inline'; img-src 'self' data: a.storyblok.com storyblok-uploads.s3.us-east-1.amazonaws.com googletagmanager.com vercel.com https://i.ytimg.com https://cdn.plyr.io; media-src 'self' a.storyblok.com storyblok-uploads.s3.us-east-1.amazonaws.com; font-src 'self' vercel.live data: *.typekit.net; connect-src 'self' https://api.storyblok.com app.storyblok.com vercel.live https://www.youtube.com https://noembed.com https://cdn.plyr.io; frame-src 'self' https://www.google.com https://maps.google.com app.storyblok.com vercel.live https://heyzine.com https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self' https://app.storyblok.com;"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer-when-downgrade" },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), autoplay=(), camera=(self), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(self), payment=(), usb=()"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=60, stale-while-revalidate"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self' app.storyblok.com; script-src 'self' https://www.googletagmanager.com app.storyblok.com vercel.live *.typekit.net https://www.youtube.com https://s.ytimg.com https://cdn.plyr.io 'unsafe-inline'; script-src-elem 'self' https://www.googletagmanager.com app.storyblok.com vercel.live https://www.youtube.com https://s.ytimg.com https://cdn.plyr.io 'unsafe-inline'; style-src 'self' app.storyblok.com *.typekit.net https://cdn.plyr.io 'unsafe-inline'; style-src-elem 'self' app.storyblok.com *.typekit.net https://cdn.plyr.io 'unsafe-inline'; img-src 'self' data: a.storyblok.com storyblok-uploads.s3.us-east-1.amazonaws.com googletagmanager.com vercel.com https://i.ytimg.com https://cdn.plyr.io; media-src 'self' a.storyblok.com storyblok-uploads.s3.us-east-1.amazonaws.com; font-src 'self' vercel.live data: *.typekit.net; connect-src 'self' https://api.storyblok.com app.storyblok.com vercel.live https://www.youtube.com https://noembed.com https://cdn.plyr.io; frame-src 'self' https://www.google.com https://maps.google.com app.storyblok.com vercel.live https://heyzine.com https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self' https://app.storyblok.com;"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer-when-downgrade" },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    }
+  ]
+}

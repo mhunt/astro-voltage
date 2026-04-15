@@ -1,0 +1,24 @@
+---
+import { fetchStory } from "~/lib/fetchStory";
+import { getSeoData } from "~/lib/helpers";
+
+const story = await fetchStory(Astro, "home");
+const data = story?.content ?? null;
+const pageName = story?.name ?? null;
+const seoData = getSeoData(data, pageName);
+---
+
+{
+  story ? (
+    <BaseLayout seoData={seoData}>
+      <StructuredData
+        slot='structured-data'
+        description={seoData.description}
+        title={seoData.title}
+      />
+      <StoryblokComponent blok={data} />
+    </BaseLayout>
+  ) : (
+    <NotFoundLayout />
+  )
+}

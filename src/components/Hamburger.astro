@@ -1,0 +1,79 @@
+<button class='hamburger hamburger--spin' type='button'>
+  <span class='hamburger-box'>
+    <span class='hamburger-inner'></span>
+  </span>
+</button>
+
+<script>
+  const bindBurger = () => {
+    const hamburger = document.querySelector(".hamburger");
+
+    const deactivateMenu = () => {
+      hamburger.classList.remove("is-active");
+      document.body.classList.remove("menu-open");
+    };
+
+    hamburger.addEventListener("click", (e) => {
+      hamburger.classList.toggle("is-active");
+      document.body.classList.toggle("menu-open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        deactivateMenu();
+      }
+    });
+
+    const mediaQuery = window.matchMedia("(min-width: 769px)");
+    mediaQuery.addEventListener("change", (e) => {
+      if (e.matches) deactivateMenu();
+    });
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    bindBurger();
+  });
+
+  document.addEventListener("astro:after-swap", () => {
+    bindBurger();
+  });
+</script>
+
+<style scoped>
+  @import "../../node_modules/hamburgers/dist/hamburgers.min.css";
+
+  :root {
+    --burger-color: #243454;
+    --burger-width: 30px;
+    --burger-height: 3px;
+  }
+
+  .hamburger {
+    @apply p-0 ml-6 overflow-clip md:hidden;
+    width: var(--burger-width);
+  }
+
+  .hamburger:hover,
+  .hamburger.is-active:hover {
+    @apply opacity-100;
+  }
+
+  .hamburger-inner,
+  .hamburger-inner::before,
+  .hamburger-inner::after {
+    @apply rounded-none;
+    background: var(--burger-color);
+    width: var(--burger-width);
+    height: var(--burger-height);
+  }
+
+  .hamburger.is-active .hamburger-inner,
+  .hamburger.is-active .hamburger-inner::before,
+  .hamburger.is-active .hamburger-inner::after {
+    background: var(--burger-color);
+  }
+
+  body.menu-open {
+    @apply overflow-hidden z-50;
+  }
+</style>
